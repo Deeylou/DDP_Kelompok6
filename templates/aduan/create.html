@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Buat Aduan</h2>
+
+<form method="post" enctype="multipart/form-data" class="bg-white p-6 rounded shadow space-y-4">
+    {% csrf_token %}
+
+    <div>
+        <label class="block font-semibold">Judul</label>
+        <input type="text" name="judul" required class="w-full border p-2 rounded">
+    </div>
+
+    <div>
+        <label class="block font-semibold">Isi Aduan</label>
+        <textarea name="isi" required class="w-full border p-2 rounded"></textarea>
+    </div>
+
+    <div>
+        <label class="block font-semibold">Foto (opsional)</label>
+        <input type="file" name="foto">
+    </div>
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
+        Kirim Aduan
+    </button>
+</form>
+{% endblock %}

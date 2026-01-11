@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h1 class="display-5 fw-bold mb-3">
+                Aduan Masyarakat
+            </h1>
+
+            <p class="lead text-muted mb-4">
+                Platform digital untuk menyampaikan laporan masyarakat
+                secara cepat, transparan, dan terpercaya.
+            </p>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'aduan_create' %}" class="btn btn-primary btn-lg me-2">
+                    Buat Aduan
+                </a>
+                <a href="{% url 'aduan_list' %}" class="btn btn-outline-secondary btn-lg">
+                    Aduan Saya
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-2">
+                    Login
+                </a>
+                <a href="{% url 'register' %}" class="btn btn-outline-secondary btn-lg">
+                    Daftar
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="col-md-6 text-center">
+            <!-- Placeholder ilustrasi -->
+            <div class="bg-light border rounded p-5">
+                <h4 class="text-muted">📢 Laporan Anda Berarti</h4>
+                <p class="text-muted mb-0">
+                    Setiap aduan akan diproses oleh petugas terkait.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FITUR SECTION -->
+<div class="container py-5">
+    <div class="row text-center mb-4">
+        <h2 class="fw-bold">Fitur Utama</h2>
+        <p class="text-muted">
+            Dirancang untuk kemudahan masyarakat
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">📝 Buat Aduan</h5>
+                    <p class="card-text text-muted">
+                        Sampaikan laporan dengan mudah dan cepat.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">📷 Upload Bukti</h5>
+                    <p class="card-text text-muted">
+                        Sertakan foto untuk memperkuat laporan.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">✅ Tindak Lanjut</h5>
+                    <p class="card-text text-muted">
+                        Aduan diproses oleh petugas hingga selesai.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

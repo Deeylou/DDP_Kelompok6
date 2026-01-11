@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Semua Aduan</h2>
+
+<div class="space-y-4">
+    {% for aduan in aduans %}
+        <div class="bg-white p-4 rounded shadow">
+            <h3 class="font-semibold">{{ aduan.judul }}</h3>
+            <p>{{ aduan.user.username }}</p>
+            <p>Status: {{ aduan.status }}</p>
+
+            <a href="{% url 'admin_aduan_detail' aduan.id %}"
+               class="text-blue-600">Lihat Detail</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

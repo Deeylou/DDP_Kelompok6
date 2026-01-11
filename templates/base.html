@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Aduan Masyarakat</title>
+
+    <!-- Bootstrap LOCAL (anti error) -->
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+
+    <!-- Tailwind CDN (tetap boleh dipakai) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <nav class="bg-gray-900 text-white p-4">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+
+            <!-- Logo / Title -->
+            <h1 class="font-bold">Aduan Masyarakat</h1>
+
+            <!-- Menu -->
+            <div class="flex items-center gap-4">
+
+                <!-- Public menu -->
+                <a href="{% url 'home' %}" class="hover:underline">
+                    Home
+                </a>
+
+                <a href="{% url 'about' %}" class="hover:underline">
+                    About
+                </a>
+
+                <a href="{% url 'gallery' %}" class="hover:underline">
+                    Gallery
+                </a>
+
+                {% if user.is_authenticated %}
+                    <span class="mx-2">|</span>
+
+                    <a href="{% url 'aduan_list' %}" class="hover:underline">
+                        Aduan Saya
+                    </a>
+
+                    <a href="{% url 'aduan_create' %}" class="hover:underline">
+                        Buat Aduan
+                    </a>
+
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin_aduan_list' %}" class="hover:underline">
+                            Admin
+                        </a>
+                    {% endif %}
+
+                    <!-- Logout (POST aman) -->
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="hover:underline">
+                            Logout
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+<main class="flex-grow">
+    <div class="max-w-5xl mx-auto p-6">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+
+<footer class="bg-gray-900 text-gray-300 mt-auto">
+    <div class="max-w-5xl mx-auto px-6 py-4 text-center text-sm">
+        © {{ now|date:"Y" }} Aduan Masyarakat  
+        <span class="mx-2">•</span>
+        Build By Kelompok 6 
+    </div>
+</footer>
+
+
+    <!-- Bootstrap JS LOCAL (anti error komponen) -->
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

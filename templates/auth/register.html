@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<form method="post" class="bg-white p-6 rounded shadow w-80 space-y-4">
+    {% csrf_token %}
+
+    <h2 class="text-xl font-bold text-center">Register</h2>
+
+    {% if error %}
+        <p class="text-red-600 text-sm">{{ error }}</p>
+    {% endif %}
+
+    <input type="text" name="username" placeholder="Username" required
+           class="w-full border p-2 rounded">
+
+    <input type="password" name="password" placeholder="Password" required
+           class="w-full border p-2 rounded">
+
+    <button type="submit"
+            class="w-full bg-green-600 text-white py-2 rounded">
+        Daftar
+    </button>
+
+    <p class="text-sm text-center">
+        Sudah punya akun?
+        <a href="{% url 'login' %}" class="text-blue-600">Login</a>
+    </p>
+</form>
+
+</body>
+</html>

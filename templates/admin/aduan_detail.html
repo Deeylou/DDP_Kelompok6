@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">{{ aduan.judul }}</h2>
+
+<p>{{ aduan.isi }}</p>
+
+{% if aduan.foto %}
+    <img src="{{ aduan.foto.url }}" class="mt-4 max-w-sm">
+{% endif %}
+
+<hr class="my-4">
+
+<h3 class="font-semibold mb-2">Tanggapan</h3>
+
+{% for t in tanggapans %}
+    <div class="bg-gray-100 p-3 rounded mb-2">
+        <p>{{ t.isi }}</p>
+        <small>{{ t.petugas.username }}</small>
+    </div>
+{% endfor %}
+
+<form method="post" class="mt-4 space-y-2">
+    {% csrf_token %}
+    <textarea name="isi" required class="w-full border p-2 rounded"></textarea>
+    <button class="bg-green-600 text-white px-4 py-2 rounded">
+        Kirim Tanggapan
+    </button>
+</form>
+{% endblock %}
